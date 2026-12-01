@@ -3,87 +3,181 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FitTrack — Connexion</title>
+    <title>FitTrack — Connexion & Inscription</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./style.css">
 </head>
-<body>
-    <div class="auth-bg-overlay"></div>
+<body class="auth-body">
 
-    <main class="auth-container">
-        <div class="brand-header">
-            <span class="brand-accent"></span>
-            <h1 class="brand-name">FITTRACK</h1>
-        </div>
+    <main class="auth-screen">
+        <div class="auth-container">
 
-        <div id="auth-alert" class="alert alert-error hidden"></div>
+            <!-- LOGO FITTRACK -->
+            <div class="auth-brand">
+                <span class="auth-brand-bar"></span>
+                <span class="auth-brand-text">FITTRACK</span>
+            </div>
 
-        <!-- FORMULAIRE CONNEXION -->
-        <section id="login-section">
-            <h2 class="auth-title">CONNEXION</h2>
-            <p class="auth-subtitle">Reprends ton entraînement là où tu t'es arrêté.</p>
+            <!-- VUE 1 : CONNEXION -->
+            <section id="login-view" class="auth-view">
+                <h1 class="auth-title">CONNEXION</h1>
+                <p class="auth-subtitle">Reprenez votre entraînement là où vous l'avez laissé.</p>
 
-            <form id="login-form">
-                <div class="form-group">
-                    <label for="login-email">E-MAIL</label>
-                    <input type="email" id="login-email" placeholder="justine@exemple.fr" required>
-                </div>
+                <div id="login-alert" class="alert hidden"></div>
 
-                <div class="form-group">
-                    <label for="login-password">MOT DE PASSE</label>
-                    <input type="password" id="login-password" placeholder="••••••••" required>
-                </div>
-
-                <button type="submit" class="btn-primary">SE CONNECTER</button>
-            </form>
-
-            <p class="auth-switch">
-                Pas encore de compte ? <a href="#" id="show-register">Créer un compte</a>
-            </p>
-        </section>
-
-        <!-- FORMULAIRE INSCRIPTION -->
-        <section id="register-section" class="hidden">
-            <h2 class="auth-title">INSCRIPTION</h2>
-            <p class="auth-subtitle">Choisis ton profil pour démarrer sur FitTrack.</p>
-
-            <form id="register-form">
-                <!-- Sélecteur de rôle Athlète / Coach -->
-                <div class="form-group">
-                    <label>JE SUIS</label>
-                    <div class="role-selector">
-                        <button type="button" class="role-btn active" data-role="athlete">ATHLÈTE</button>
-                        <button type="button" class="role-btn" data-role="coach">COACH</button>
+                <form id="login-form" class="auth-form" novalidate>
+                    <div class="auth-field">
+                        <label for="login-email">EMAIL</label>
+                        <input type="email" id="login-email" placeholder="vous@exemple.com" required autocomplete="email">
                     </div>
-                    <input type="hidden" id="register-role" value="athlete">
-                </div>
 
-                <div class="form-group">
-                    <label for="register-username">PRÉNOM / PSEUDO</label>
-                    <input type="text" id="register-username" placeholder="Justine" required>
-                </div>
+                    <div class="auth-field">
+                        <label for="login-password">MOT DE PASSE</label>
+                        <input type="password" id="login-password" placeholder="••••••••••" required autocomplete="current-password">
+                    </div>
 
-                <div class="form-group">
-                    <label for="register-email">E-MAIL</label>
-                    <input type="email" id="register-email" placeholder="justine@exemple.fr" required>
-                </div>
+                    <button type="submit" id="login-submit-btn" class="auth-submit-btn">SE CONNECTER</button>
+                </form>
 
-                <div class="form-group">
-                    <label for="register-password">MOT DE PASSE</label>
-                    <input type="password" id="register-password" placeholder="6 caractères minimum" required>
-                </div>
+                <p class="auth-switch">
+                    Pas encore de compte ? <a href="#" id="show-register-link">Créer un compte</a>
+                </p>
+            </section>
 
-                <button type="submit" class="btn-primary">CRÉER MON COMPTE</button>
-            </form>
+            <!-- VUE 2 : INSCRIPTION -->
+            <section id="register-view" class="auth-view hidden">
+                <h1 class="auth-title">INSCRIPTION</h1>
+                <p class="auth-subtitle">Créez votre compte et commencez à suivre vos performances.</p>
 
-            <p class="auth-switch">
-                Déjà inscrit ? <a href="#" id="show-login">Se connecter</a>
-            </p>
-        </section>
+                <div id="register-alert" class="alert hidden"></div>
+
+                <form id="register-form" class="auth-form" novalidate>
+                    <div class="auth-field">
+                        <label for="register-username">PRÉNOM</label>
+                        <input type="text" id="register-username" placeholder="Justine" required autocomplete="given-name">
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="register-email">EMAIL</label>
+                        <input type="email" id="register-email" placeholder="vous@exemple.com" required autocomplete="email">
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="register-password">MOT DE PASSE (8 CARACTÈRES MIN.)</label>
+                        <input type="password" id="register-password" placeholder="••••••••••" minlength="8" required autocomplete="new-password">
+                    </div>
+
+                    <button type="submit" id="register-submit-btn" class="auth-submit-btn">CREER MON COMPTE</button>
+                </form>
+
+                <p class="auth-switch">
+                    Déjà un compte ? <a href="#" id="show-login-link">Se connecter</a>
+                </p>
+            </section>
+
+        </div>
     </main>
 
-    <script src="./app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginView = document.getElementById('login-view');
+            const registerView = document.getElementById('register-view');
+
+            document.getElementById('show-register-link').addEventListener('click', (e) => {
+                e.preventDefault();
+                loginView.classList.add('hidden');
+                registerView.classList.remove('hidden');
+            });
+
+            document.getElementById('show-login-link').addEventListener('click', (e) => {
+                e.preventDefault();
+                registerView.classList.add('hidden');
+                loginView.classList.remove('hidden');
+            });
+
+            // CONNEXION
+            document.getElementById('login-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const alertBox = document.getElementById('login-alert');
+                alertBox.classList.add('hidden');
+
+                const email = document.getElementById('login-email').value.trim();
+                const password = document.getElementById('login-password').value;
+                const btn = document.getElementById('login-submit-btn');
+                btn.disabled = true;
+
+                try {
+                    const res = await fetch('../backend/login.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email, password })
+                    });
+                    const data = await res.json();
+
+                    if (!data.success) {
+                        alertBox.textContent = data.message || 'Identifiants incorrects.';
+                        alertBox.className = 'alert alert-error';
+                        alertBox.classList.remove('hidden');
+                        return;
+                    }
+
+                    window.location.href = 'dashboard.php';
+                } catch (err) {
+                    alertBox.textContent = 'Erreur réseau. Veuillez réessayer.';
+                    alertBox.className = 'alert alert-error';
+                    alertBox.classList.remove('hidden');
+                } finally {
+                    btn.disabled = false;
+                }
+            });
+
+            // INSCRIPTION
+            document.getElementById('register-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const alertBox = document.getElementById('register-alert');
+                alertBox.classList.add('hidden');
+
+                const username = document.getElementById('register-username').value.trim();
+                const email = document.getElementById('register-email').value.trim();
+                const password = document.getElementById('register-password').value;
+
+                if (password.length < 8) {
+                    alertBox.textContent = 'Le mot de passe doit contenir au moins 8 caractères.';
+                    alertBox.className = 'alert alert-error';
+                    alertBox.classList.remove('hidden');
+                    return;
+                }
+
+                const btn = document.getElementById('register-submit-btn');
+                btn.disabled = true;
+
+                try {
+                    const res = await fetch('../backend/register.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ username, email, password, role: 'athlete' })
+                    });
+                    const data = await res.json();
+
+                    if (!data.success) {
+                        alertBox.textContent = data.message || 'Erreur lors de l’inscription.';
+                        alertBox.className = 'alert alert-error';
+                        alertBox.classList.remove('hidden');
+                        return;
+                    }
+
+                    window.location.href = 'dashboard.php';
+                } catch (err) {
+                    alertBox.textContent = 'Erreur réseau. Veuillez réessayer.';
+                    alertBox.className = 'alert alert-error';
+                    alertBox.classList.remove('hidden');
+                } finally {
+                    btn.disabled = false;
+                }
+            });
+        });
+    </script>
 </body>
 </html>

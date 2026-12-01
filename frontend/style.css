@@ -1646,3 +1646,183 @@ body {
 .week-day-num.today {
     border-color: var(--primary-red);
 }
+
+/* ==========================================================================
+   PAGES CONNEXION & INSCRIPTION (MAQUETTE PLEIN ÉCRAN)
+   ========================================================================== */
+
+.auth-body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #0b0b0d;
+    background-image:
+        linear-gradient(
+            180deg,
+            rgba(10, 10, 12, 0.72) 0%,
+            rgba(10, 10, 12, 0.65) 45%,
+            rgba(8, 8, 10, 0.96) 82%,
+            #08080a 100%
+        ),
+        url('assets/images/bg-gym.jpeg');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    justify-content: center;
+}
+
+.auth-screen {
+    width: 100%;
+    max-width: 440px;
+    min-height: 100vh;
+    padding: 48px 24px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.auth-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Logo FITTRACK + barre rouge verticale */
+.auth-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.auth-brand-bar {
+    width: 7px;
+    height: 28px;
+    background-color: #c92527;
+    border-radius: 2px;
+    display: inline-block;
+}
+
+.auth-brand-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.95rem;
+    letter-spacing: 1px;
+    color: #ffffff;
+    line-height: 1;
+}
+
+/* Titre principal CONNEXION / INSCRIPTION */
+.auth-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.35rem;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: #ffffff;
+    margin: 0 0 8px 0;
+    line-height: 0.98;
+}
+
+.auth-subtitle {
+    font-size: 0.98rem;
+    line-height: 1.45;
+    color: #d4d5d9;
+    margin: 0 0 28px 0;
+    max-width: 92%;
+}
+
+/* Formulaire & Champs */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.auth-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.auth-field label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.6px;
+    color: #9e9fa5;
+    text-transform: uppercase;
+}
+
+.auth-field input {
+    width: 100%;
+    height: 54px;
+    padding: 0 18px;
+    border-radius: 14px;
+    border: 1px solid #48494e;
+    background-color: rgba(45, 45, 48, 0.88);
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.98rem;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.auth-field input::placeholder {
+    color: #8c8d93;
+}
+
+.auth-field input:focus {
+    border-color: #c92527;
+    background-color: rgba(52, 52, 56, 0.96);
+}
+
+/* Bouton rouge SE CONNECTER / CREER MON COMPTE */
+.auth-submit-btn {
+    width: 100%;
+    height: 56px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 15px;
+    background-color: #c92527;
+    color: #ffffff;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.35rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.auth-submit-btn:hover {
+    background-color: #b01e20;
+}
+
+.auth-submit-btn:active {
+    transform: scale(0.99);
+}
+
+.auth-submit-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Lien de bascule en bas */
+.auth-switch {
+    margin: 28px 0 0 0;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #c4c5ca;
+}
+
+.auth-switch a {
+    color: #c92527;
+    font-weight: 600;
+    text-decoration: none;
+    margin-left: 4px;
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+}

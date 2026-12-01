@@ -18,15 +18,11 @@ $data     = json_decode(file_get_contents('php://input'), true);
 $username = trim((string) ($data['username'] ?? ''));
 $email    = trim((string) ($data['email'] ?? ''));
 $password = (string) ($data['password'] ?? '');
-$role     = (string) ($data['role'] ?? 'athlete');
-
-if (!in_array($role, ['athlete', 'coach'], true)) {
-    $role = 'athlete';
-}
+$role     = ($data['role'] ?? 'athlete') === 'coach' ? 'coach' : 'athlete';
 
 if ($username === '' || $email === '' || $password === '') {
     http_response_code(400);
-    echo json_encode(['success' => false, 'message' => 'Tous les champs sont obligatoires.']);
+    echo json_encode(['success' => false, 'message' => 'Veuillez remplir tous les champs.']);
     exit;
 }
 
@@ -36,37 +32,38 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     exit;
 }
 
-if (mb_strlen($password) < 6) {
+if (strlen($password) < 8) {
     http_response_code(400);
-    echo json_encode(['success' => false, 'message' => 'Le mot de passe doit contenir au moins 6 caractères.']);
+    echo json_encode(['success' => false, 'message' => 'Le mot de passe doit contenir au moins 8 caractères.']);
     exit;
 }
 
-// Vérifier si l'email existe déjà
-$stmt = $pdo->prepare('SELECT id FROM users WHERE email = :email');
-$stmt->execute(['email' => $email]);
-if ($stmt->fetch()) {
+// Vérifier si l'adresse e-mail est déjà utilisée
+$stmtCheck = $pdo->prepare('SELECT id FROM users WHERE email = :email LIMIT 1');
+$stmtCheck->execute(['email' => $email]);
+if ($stmtCheck->fetch()) {
     http_response_code(409);
     echo json_encode(['success' => false, 'message' => 'Cette adresse e-mail est déjà utilisée.']);
     exit;
 }
 
+// Générer un code coach unique si le rôle est coach
 $coachCode = null;
 if ($role === 'coach') {
     do {
-        $coachCode = 'FIT-' . random_int(1000, 9999);
-        $checkCode = $pdo->prepare('SELECT id FROM users WHERE coach_code = :code');
-        $checkCode->execute(['code' => $coachCode]);
-    } while ($checkCode->fetch());
+        $coachCode = 'FT-' . strtoupper(substr(bin2hex(random_bytes(3)), 0, 6));
+        $stmtCode  = $pdo->prepare('SELECT id FROM users WHERE coach_code = :code LIMIT 1');
+        $stmtCode->execute(['code' => $coachCode]);
+    } while ($stmtCode->fetch());
 }
 
 $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
-$ins = $pdo->prepare('
+$stmtInsert = $pdo->prepare('
     INSERT INTO users (username, email, password_hash, role, coach_code)
     VALUES (:username, :email, :password_hash, :role, :coach_code)
 ');
-$ins->execute([
+$stmtInsert->execute([
     'username'      => $username,
     'email'         => $email,
     'password_hash' => $passwordHash,
@@ -74,18 +71,14 @@ $ins->execute([
     'coach_code'    => $coachCode,
 ]);
 
-$userId = (int) $pdo->lastInsertId();
+$newUserId = (int) $pdo->lastInsertId();
 
-$_SESSION['user_id']    = $userId;
-$_SESSION['username']   = $username;
-$_SESSION['role']       = $role;
-$_SESSION['coach_code'] = $coachCode;
-
-$redirect = ($role === 'coach') ? 'coach_dashboard.php' : 'dashboard.php';
+$_SESSION['user_id']  = $newUserId;
+$_SESSION['username'] = $username;
+$_SESSION['role']     = $role;
 
 echo json_encode([
     'success'  => true,
     'role'     => $role,
-    'redirect' => $redirect,
-    'message'  => 'Inscription réussie !',
+    'redirect' => 'dashboard.php',
 ]);
