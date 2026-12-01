@@ -3,39 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FitTrack — Authentification</title>
+    <title>FitTrack — Connexion</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-
     <div class="auth-bg-overlay"></div>
 
     <main class="auth-container">
-       
-        <header class="brand-header">
+        <div class="brand-header">
             <span class="brand-accent"></span>
             <h1 class="brand-name">FITTRACK</h1>
-        </header>
+        </div>
 
-        <div id="auth-alert" class="alert hidden"></div>
+        <div id="auth-alert" class="alert alert-error hidden"></div>
 
-        <!-- VUE CONNEXION -->
-        <section id="login-view" class="auth-card">
+        <!-- FORMULAIRE CONNEXION -->
+        <section id="login-section">
             <h2 class="auth-title">CONNEXION</h2>
-            <p class="auth-subtitle">Reprenez votre entraînement là où vous l'avez laissé.</p>
+            <p class="auth-subtitle">Reprends ton entraînement là où tu t'es arrêté.</p>
 
             <form id="login-form">
                 <div class="form-group">
-                    <label for="login-email">EMAIL</label>
-                    <input type="email" id="login-email" name="email" placeholder="vous@exemple.com" required>
+                    <label for="login-email">E-MAIL</label>
+                    <input type="email" id="login-email" placeholder="justine@exemple.fr" required>
                 </div>
 
                 <div class="form-group">
                     <label for="login-password">MOT DE PASSE</label>
-                    <input type="password" id="login-password" name="password" placeholder="••••••••••••" required>
+                    <input type="password" id="login-password" placeholder="••••••••" required>
                 </div>
 
                 <button type="submit" class="btn-primary">SE CONNECTER</button>
@@ -46,37 +44,46 @@
             </p>
         </section>
 
-        <!-- VUE INSCRIPTION -->
-        <section id="register-view" class="auth-card hidden">
+        <!-- FORMULAIRE INSCRIPTION -->
+        <section id="register-section" class="hidden">
             <h2 class="auth-title">INSCRIPTION</h2>
-            <p class="auth-subtitle">Créez votre compte et commencez à suivre vos performances.</p>
+            <p class="auth-subtitle">Choisis ton profil pour démarrer sur FitTrack.</p>
 
             <form id="register-form">
+                <!-- Sélecteur de rôle Athlète / Coach -->
                 <div class="form-group">
-                    <label for="register-firstname">PRÉNOM</label>
-                    <input type="text" id="register-firstname" name="username" placeholder="Justine" required>
+                    <label>JE SUIS</label>
+                    <div class="role-selector">
+                        <button type="button" class="role-btn active" data-role="athlete">ATHLÈTE</button>
+                        <button type="button" class="role-btn" data-role="coach">COACH</button>
+                    </div>
+                    <input type="hidden" id="register-role" value="athlete">
                 </div>
 
                 <div class="form-group">
-                    <label for="register-email">EMAIL</label>
-                    <input type="email" id="register-email" name="email" placeholder="vous@exemple.com" required>
+                    <label for="register-username">PRÉNOM / PSEUDO</label>
+                    <input type="text" id="register-username" placeholder="Justine" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="register-password">MOT DE PASSE (8 CARACTÈRES MIN.)</label>
-                    <input type="password" id="register-password" name="password" placeholder="••••••••••••" minlength="8" required>
+                    <label for="register-email">E-MAIL</label>
+                    <input type="email" id="register-email" placeholder="justine@exemple.fr" required>
                 </div>
 
-                <button type="submit" class="btn-primary">CREER MON COMPTE</button>
+                <div class="form-group">
+                    <label for="register-password">MOT DE PASSE</label>
+                    <input type="password" id="register-password" placeholder="6 caractères minimum" required>
+                </div>
+
+                <button type="submit" class="btn-primary">CRÉER MON COMPTE</button>
             </form>
 
             <p class="auth-switch">
-                Déjà un compte ? <a href="#" id="show-login">Se connecter</a>
+                Déjà inscrit ? <a href="#" id="show-login">Se connecter</a>
             </p>
         </section>
-
     </main>
 
-    <script src="app.js"></script>
+    <script src="./app.js"></script>
 </body>
 </html>

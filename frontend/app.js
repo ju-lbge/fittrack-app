@@ -1,93 +1,94 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const loginView = document.getElementById('login-view');
-    const registerView = document.getElementById('register-view');
-    const showRegisterBtn = document.getElementById('show-register');
-    const showLoginBtn = document.getElementById('show-login');
+    const loginSection = document.getElementById('login-section');
+    const registerSection = document.getElementById('register-section');
     const alertBox = document.getElementById('auth-alert');
 
-    const loginForm = document.getElementById('login-form');
-    const registerForm = document.getElementById('register-form');
-
-    showRegisterBtn.addEventListener('click', (e) => {
+    // Bascule Connexion <-> Inscription
+    document.getElementById('show-register').addEventListener('click', (e) => {
         e.preventDefault();
-        hideAlert();
-        loginView.classList.add('hidden');
-        registerView.classList.remove('hidden');
+        alertBox.classList.add('hidden');
+        loginSection.classList.add('hidden');
+        registerSection.classList.remove('hidden');
     });
 
-    showLoginBtn.addEventListener('click', (e) => {
+    document.getElementById('show-login').addEventListener('click', (e) => {
         e.preventDefault();
-        hideAlert();
-        registerView.classList.add('hidden');
-        loginView.classList.remove('hidden');
+        alertBox.classList.add('hidden');
+        registerSection.classList.add('hidden');
+        loginSection.classList.remove('hidden');
     });
 
-    // Inscription
-    registerForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        hideAlert();
+    // Sélecteur de rôle Athlète / Coach
+    const roleButtons = document.querySelectorAll('.role-btn');
+    const roleInput = document.getElementById('register-role');
 
-        const data = {
-            username: document.getElementById('register-firstname').value,
-            email: document.getElementById('register-email').value,
-            password: document.getElementById('register-password').value,
-        };
-
-        try {
-            const res = await fetch('../backend/register.php', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(data),
-            });
-            const result = await res.json();
-
-            if (res.ok && result.success) {
-                showAlert('Compte créé ! Redirection...', 'success');
-                setTimeout(() => { window.location.href = 'dashboard.php'; }, 1000);
-            } else {
-                showAlert(result.message || 'Erreur lors de l\'inscription.');
-            }
-        } catch (err) {
-            showAlert('Erreur réseau ou serveur.');
-        }
+    roleButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            roleButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            roleInput.value = btn.dataset.role;
+        });
     });
 
-    // Connexion
-    loginForm.addEventListener('submit', async (e) => {
+    // Soumission Connexion
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
         e.preventDefault();
-        hideAlert();
+        alertBox.classList.add('hidden');
 
-        const data = {
-            email: document.getElementById('login-email').value,
-            password: document.getElementById('login-password').value,
-        };
+        const email = document.getElementById('login-email').value.trim();
+        const password = document.getElementById('login-password').value;
 
         try {
             const res = await fetch('../backend/login.php', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(data),
+                body: JSON.stringify({ email, password })
             });
-            const result = await res.json();
+            const data = await res.json();
 
-            if (res.ok && result.success) {
-                showAlert('Connexion réussie ! Redirection...', 'success');
-                setTimeout(() => { window.location.href = 'dashboard.php'; }, 1000);
-            } else {
-                showAlert(result.message || 'Identifiants incorrects.');
+            if (!data.success) {
+                showAlert(data.message || 'Erreur de connexion.', 'error');
+                return;
             }
+
+            window.location.href = data.redirect || (data.role === 'coach' ? 'coach_dashboard.php' : 'dashboard.php');
         } catch (err) {
-            showAlert('Erreur réseau ou serveur.');
+            showAlert('Impossible de contacter le serveur.', 'error');
+        }
+    });
+
+    // Soumission Inscription
+    document.getElementById('register-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        alertBox.classList.add('hidden');
+
+        const username = document.getElementById('register-username').value.trim();
+        const email = document.getElementById('register-email').value.trim();
+        const password = document.getElementById('register-password').value;
+        const role = roleInput.value;
+
+        try {
+            const res = await fetch('../backend/register.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, email, password, role })
+            });
+            const data = await res.json();
+
+            if (!data.success) {
+                showAlert(data.message || 'Erreur lors de l\'inscription.', 'error');
+                return;
+            }
+
+            window.location.href = data.redirect || (data.role === 'coach' ? 'coach_dashboard.php' : 'dashboard.php');
+        } catch (err) {
+            showAlert('Impossible de contacter le serveur.', 'error');
         }
     });
 
     function showAlert(message, type = 'error') {
         alertBox.textContent = message;
         alertBox.className = `alert alert-${type}`;
-    }
-
-    function hideAlert() {
-        alertBox.className = 'alert hidden';
-        alertBox.textContent = '';
+        alertBox.classList.remove('hidden');
     }
 });
