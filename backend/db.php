@@ -5,7 +5,7 @@ declare(strict_types=1);
 $host    = 'mysql-leborgnestudios.alwaysdata.net';
 $dbname  = 'leborgnestudios_fittrack';
 $user    = 'leborgnestudios';
-$pass    = 'TON_MOT_DE_PASSE_ALWAYSDATA';
+$pass    = 'fittrackmdpbdd';
 $charset = 'utf8mb4';
 
 $dsn = "mysql:host=$host;dbname=$dbname;charset=$charset";
